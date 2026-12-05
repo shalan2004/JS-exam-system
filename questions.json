@@ -1,0 +1,77 @@
+[
+  {
+    "q": "1. Which keyword declares a constant in JavaScript?",
+    "options": ["var", "let", "const", "define"],
+    "answer": 2
+  },
+  {
+    "q": "2. What is the result of typeof null?",
+    "options": ["null", "undefined", "object", "number"],
+    "answer": 2
+  },
+  {
+    "q": "3. Which method converts JSON string into an object?",
+    "options": ["JSON.parse()", "JSON.stringify()", "parse.JSON()", "toObject()"],
+    "answer": 0
+  },
+  {
+    "q": "4. Which symbol is used for single-line comments?",
+    "options": ["//", "/*", "#", "<!--"],
+    "answer": 0
+  },
+  {
+    "q": "5. Which operator checks both value and type?",
+    "options": ["==", "===", "!=", "="],
+    "answer": 1
+  },
+  {
+    "q": "6. Which company developed JavaScript?",
+    "options": ["Microsoft", "Netscape", "Google", "Oracle"],
+    "answer": 1
+  },
+  {
+    "q": "7. Which function adds an element to the end of an array?",
+    "options": ["push()", "pop()", "shift()", "unshift()"],
+    "answer": 0
+  },
+  {
+    "q": "8. Which keyword defines a class in ES6?",
+    "options": ["function", "class", "constructor", "object"],
+    "answer": 1
+  },
+  {
+    "q": "9. What is the default value of uninitialized variables?",
+    "options": ["null", "undefined", "0", "NaN"],
+    "answer": 1
+  },
+  {
+    "q": "10. Which method joins all array elements into a string?",
+    "options": ["concat()", "join()", "toString()", "map()"],
+    "answer": 1
+  },
+  {
+    "q": "11. Which loop runs at least once?",
+    "options": ["for", "while", "do...while", "for...in"],
+    "answer": 2
+  },
+  {
+    "q": "12. Which object is the top-level object in browsers?",
+    "options": ["document", "window", "global", "this"],
+    "answer": 1
+  },
+  {
+    "q": "13. Which method converts a number to a string?",
+    "options": ["toString()", "String()", "Number()", "parseInt()"],
+    "answer": 0
+  },
+  {
+    "q": "14. What does isNaN('text') return?",
+    "options": ["true", "false", "NaN", "undefined"],
+    "answer": 0
+  },
+  {
+    "q": "15. Which event fires when a user clicks a button?",
+    "options": ["onmouseover", "onclick", "onchange", "onload"],
+    "answer": 1
+  }
+]

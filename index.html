@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <style>
+    body{
+      text-align: center;
+      margin-top: 80px;
+    }
+    #examSection{
+      border: 1px solid black;
+      width: 450px;
+      margin: auto;
+      padding: 20px;
+    }
+    #timer{
+      color: red;
+      font-weight: bold;
+    }
+    label{
+      margin-right: 10px;
+    }
+    button{
+      margin-top: 15px;
+      margin-right: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h2>JavaScript Exam</h2>
+
+  <form id="startForm">
+    <label>Enter your name:</label>
+    <input type="text" id="studentName">
+    <button type="button" id="startBtn">Start Exam</button>
+  </form>
+
+  <section id="examSection" style="display:none;">
+    <p id="timer">Time Left: 02:00</p>
+    <p id="qText"></p>
+    <form id="optionsForm"></form>
+    <button type="button" id="prevBtn">Previous</button>
+    <button type="button" id="nextBtn">Next</button>
+    <p id="res"></p>
+  </section>
+
+  <script>
+    let questions=[]
+    let index=0
+    let answers=[]
+    let time=120
+    let interval;
+
+    let startForm=document.getElementById("startForm")
+    let examSection=document.getElementById("examSection")
+    let studentName=document.getElementById("studentName")
+    let timer=document.getElementById("timer")
+    let qText=document.getElementById("qText")
+    let optionsForm=document.getElementById("optionsForm")
+    let prevBtn=document.getElementById("prevBtn")
+    let nextBtn=document.getElementById("nextBtn")
+    let res=document.getElementById("res")
+
+    async function loadQuestions(){
+      let response=await fetch("questions.json")
+      questions=await response.json()
+    }
+    loadQuestions()
+
+    startBtn.onclick=function(){
+      if(studentName.value.trim()==""){
+        alert("Please enter your name before starting the exam.")
+        return
+      }
+      startForm.style.display="none"
+      examSection.style.display="block"
+      showQuestion()
+      startTimer()
+    }
+
+    function startTimer(){
+      interval=setInterval(function(){
+        time--
+        let m=Math.floor(time/60)
+        let s=time%60
+        if(m<10){m="0"+m}
+        if(s<10){s="0"+s}
+        timer.innerText="Time Left: "+m+":"+s
+        if(time<=0){
+          finishExam()
+        }
+      },1000)
+    }
+
+    function showQuestion(){
+      let currentQ=questions[index]
+      qText.innerText=currentQ.q
+      optionsForm.innerHTML=""
+
+      for(let i=0;i<currentQ.options.length;i++){
+        let r=document.createElement("input")
+        r.type="radio"
+        r.name="choice"
+        r.value=i
+        if(answers[index]===i){
+          r.checked=true
+        }
+        r.onclick=function(){
+          answers[index]=i
+        }
+
+        let lbl=document.createElement("label")
+        lbl.innerText=currentQ.options[i]
+
+        optionsForm.appendChild(r)
+        optionsForm.appendChild(lbl)
+      }
+
+      if(index==0){
+        prevBtn.style.display="none"
+      }else{
+        prevBtn.style.display="inline-block"
+      }
+
+      if(index==questions.length-1){
+        nextBtn.innerText="Submit"
+      }else{
+        nextBtn.innerText="Next"
+      }
+    }
+
+    prevBtn.onclick=function(){
+      if(index>0){
+        index--
+        showQuestion()
+      }
+    }
+
+    nextBtn.onclick=function(){
+      if(index<questions.length-1){
+        index++
+        showQuestion()
+      }else{
+        finishExam()
+      }
+    }
+
+    function finishExam(){
+      clearInterval(interval)
+      let score=0
+      for(let i=0;i<questions.length;i++){
+        if(answers[i]==questions[i].answer){
+          score++
+        }
+      }
+
+      let percent=((score/questions.length)*100).toFixed(2)
+      prevBtn.disabled=true
+      nextBtn.disabled=true
+
+      let allRadios=optionsForm.getElementsByTagName("input")
+      for(let i=0;i<allRadios.length;i++){
+        allRadios[i].disabled=true
+      }
+
+      if(percent>=50){
+        res.style.color="green"
+        res.innerHTML="<b>✔ You passed! Score: "+percent+"%</b>"
+      }else{
+        res.style.color="red"
+        res.innerHTML="<b>✖ You failed! Score: "+percent+"%</b>"
+      }
+    }
+  </script>
+</body>
+</html>
